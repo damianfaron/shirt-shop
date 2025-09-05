@@ -11,7 +11,7 @@ const ProductForm = ({
   setCurrentColor,
   currentSize,
   setCurrentSize,
-  getPrice,
+  price,
   title,
 }) => {
   const addToCart = (event) => {
@@ -20,7 +20,7 @@ const ProductForm = ({
     console.log('Produkt:', title);
     console.log('Kolor:', currentColor);
     console.log('Rozmiar:', currentSize);
-    console.log('Cena:', getPrice());
+    console.log('Cena:', price);
   };
 
   return (
@@ -67,7 +67,7 @@ ProductForm.propTypes = {
   setCurrentColor: PropTypes.func.isRequired,
   currentSize: PropTypes.string.isRequired,
   setCurrentSize: PropTypes.func.isRequired,
-  getPrice: PropTypes.func.isRequired,
+  price: PropTypes.number.isRequired,
   title: PropTypes.string.isRequired,
 };
 

@@ -1,10 +1,7 @@
 import styles from './Product.module.scss';
-
 import PropTypes from 'prop-types';
-import { useState } from 'react';
-
+import { useMemo, useState } from 'react';
 import ProductImage from '../ProductImage/ProductImage';
-
 import ProductForm from '../ProductForm/ProductForm';
 
 const Product = ({ id, name, title, colors, sizes, basePrice }) => {
@@ -13,10 +10,10 @@ const Product = ({ id, name, title, colors, sizes, basePrice }) => {
   const [currentColor, setCurrentColor] = useState(colors[0]);
 
   // add price
-  const getPrice = () => {
+  const price = useMemo(() => {
     const mySizeObject = sizes.find((size) => size.name === currentSize);
     return basePrice + mySizeObject.additionalPrice;
-  };
+  }, [currentSize, sizes, basePrice]);
 
   // ==========================
   return (
@@ -33,7 +30,7 @@ const Product = ({ id, name, title, colors, sizes, basePrice }) => {
       <div>
         <header>
           <h2 className={styles.name}> {title}</h2>
-          <span className={styles.price}>Price: {getPrice()}$</span>
+          <span className={styles.price}>Price: {price}$</span>
         </header>
         <ProductForm
           sizes={sizes}
@@ -42,7 +39,7 @@ const Product = ({ id, name, title, colors, sizes, basePrice }) => {
           setCurrentSize={setCurrentSize}
           currentColor={currentColor}
           setCurrentColor={setCurrentColor}
-          getPrice={getPrice}
+          price={price}
           title={title}
         />
       </div>
